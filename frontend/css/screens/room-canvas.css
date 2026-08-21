@@ -1,0 +1,193 @@
+/* Room Canvas Screen */
+.room-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    padding: 0 var(--space-md);
+}
+
+.room-actions .btn { width: 100%; }
+
+.room-info {
+    padding: 0 var(--space-md);
+    border-top: 1px solid var(--border-primary);
+    padding-top: var(--space-md);
+}
+
+.room-info h3 { font: var(--text-h3); margin-bottom: var(--space-xs); }
+.room-info p { color: var(--text-muted); }
+
+/* Canvas Area */
+.canvas-area {
+    position: relative;
+    background: var(--bg-primary);
+}
+
+#game-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+}
+
+/* Canvas Overlay Controls */
+.canvas-overlay {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    z-index: var(--z-dropdown);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.zoom-controls .btn-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-md);
+}
+.zoom-controls .btn-icon:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+/* Virtual Joystick */
+.virtual-joystick {
+    position: absolute;
+    bottom: var(--space-lg);
+    left: var(--space-lg);
+    right: var(--space-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: var(--z-dropdown);
+}
+
+.virtual-joystick[hidden] { display: none; }
+
+.joystick-base {
+    width: 120px;
+    height: 120px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    position: relative;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+.joystick-stick {
+    width: 50px;
+    height: 50px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: var(--shadow-md);
+    transition: transform 50ms ease-out;
+    pointer-events: none;
+}
+
+.joystick-action {
+    width: 64px;
+    height: 64px;
+    background: var(--color-primary);
+    color: var(--text-on-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 1.5rem var(--font-ui);
+    box-shadow: var(--shadow-lg);
+    pointer-events: auto;
+    margin-right: var(--space-md);
+}
+.joystick-action:active { transform: scale(0.95); }
+
+/* Sidebar Right - Item Detail */
+.sidebar-right {
+    overflow-y: auto;
+}
+
+.item-detail {
+    padding: var(--space-md);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.close-detail {
+    align-self: flex-end;
+    width: 36px;
+    height: 36px;
+    margin-bottom: var(--space-sm);
+}
+
+.item-detail-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Item Detail View */
+.item-detail-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.item-detail-header {
+    display: flex;
+    gap: var(--space-md);
+    align-items: flex-start;
+}
+
+.item-detail-sprite {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.item-detail-info { flex: 1; min-width: 0; }
+.item-detail-name { font: var(--text-h3); margin-bottom: var(--space-xs); }
+.item-detail-rarity { display: inline-block; margin-bottom: var(--space-sm); }
+.item-detail-desc { color: var(--text-secondary); font: var(--text-body-sm); line-height: 1.6; }
+
+.item-detail-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+.item-detail-stat {
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    font: var(--text-caption);
+    color: var(--text-secondary);
+}
+
+.item-detail-actions {
+    display: flex;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--border-primary);
+}
+.item-detail-actions .btn { flex: 1; }
+
+/* Empty detail state */
+.item-detail-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    text-align: center;
+    padding: var(--space-2xl);
+}
+.item-detail-empty svg { font-size: 4rem; margin-bottom: var(--space-md); opacity: 0.3; }

@@ -1,0 +1,18 @@
+/* Shop Panel Screen */
+.shop-tabs { margin-bottom: var(--space-md); }
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-md);
+    padding: var(--space-sm);
+}
+
+@media (max-width: 600px) {
+    .shop-grid { grid-template-columns: 1fr; }
+}
+
+/* Shop Item Card */
+.shop-item .item-actions { margin-top: var(--space-sm); }
+.shop-item .btn-buy { width: 100%; }
+.shop-item .btn-buy:disabled { opacity: 0.6; }

@@ -1,0 +1,10 @@
+# Robots.txt
+User-agent: *
+Allow: /
+
+# Disallow API endpoints
+Disallow: /api/
+Disallow: /auth/
+
+# Sitemap (when available)
+# Sitemap: https://ngekos.io/sitemap.xml

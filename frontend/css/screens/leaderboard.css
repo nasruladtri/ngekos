@@ -1,0 +1,77 @@
+/* Leaderboard Screen */
+.leaderboard-section {
+    margin-bottom: var(--space-xl);
+    padding: 0 var(--space-md);
+}
+
+.leaderboard-section h3 {
+    font: var(--text-h3);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.leaderboard-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.leaderboard-entry {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.leaderboard-entry:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.leaderboard-entry .rank {
+    font: var(--text-stat);
+    color: var(--text-muted);
+    min-width: 36px;
+    text-align: right;
+}
+
+.leaderboard-entry .rank.top-1 { color: #f39c12; }
+.leaderboard-entry .rank.top-2 { color: #95a5a6; }
+.leaderboard-entry .rank.top-3 { color: #cd7f32; }
+
+.leaderboard-entry .name {
+    font: var(--text-body);
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.leaderboard-entry .value {
+    font: var(--text-stat);
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+/* Current user highlight */
+.leaderboard-entry.current-user {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-glow);
+}
+.leaderboard-entry.current-user .name { color: var(--color-primary); font-weight: 600; }
+
+/* Empty state */
+.leaderboard-list:empty::after {
+    content: 'Belum ada data';
+    display: block;
+    text-align: center;
+    padding: var(--space-xl);
+    color: var(--text-muted);
+}

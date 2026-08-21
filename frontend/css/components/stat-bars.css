@@ -1,0 +1,53 @@
+/* Resource Bars */
+.resource-bar {
+    margin-top: var(--space-xs);
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--bg-tertiary);
+    overflow: hidden;
+}
+
+.resource-track {
+    height: 100%;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+.resource-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width var(--transition-base) ease-out, background var(--transition-base);
+    background: linear-gradient(90deg, var(--color-danger), var(--color-warning), var(--color-success));
+    background-size: 200% 100%;
+}
+
+.resource-fill.low { background-position: 0% 50%; }
+.resource-fill.medium { background-position: 50% 50%; }
+.resource-fill.high { background-position: 100% 50%; }
+
+.resource-drain {
+    font: var(--text-caption);
+    color: var(--text-muted);
+    margin-top: var(--space-xs);
+    text-align: right;
+}
+
+/* Sanity bar specific colors */
+#sanity-bar .resource-fill {
+    background: linear-gradient(90deg, #e74c3c, #f39c12, #2ecc71);
+}
+#sanity-bar.low .resource-fill { background: #e74c3c; }
+#sanity-bar.critical .resource-fill { background: #c0392b; animation: pulse 1s ease-in-out infinite; }
+
+/* Electricity bar */
+#electricity-bar .resource-fill { background: linear-gradient(90deg, #f39c12, #f1c40f, #4ecdc4); }
+
+/* GPA display */
+.gpa-display {
+    font: var(--text-stat);
+    color: var(--color-accent);
+}
+
+/* Money display */
+.money-display { font: var(--text-stat); }

@@ -1,0 +1,129 @@
+/* CSS Variables - Design Tokens */
+:root {
+    /* Brand Colors */
+    --color-primary: #4ecdc4;
+    --color-primary-dark: #3dbdb5;
+    --color-primary-light: #7ef5eb;
+    --color-secondary: #ff6b6b;
+    --color-accent: #ffe66d;
+
+    /* Semantic Colors */
+    --color-success: #2ecc71;
+    --color-warning: #f39c12;
+    --color-danger: #e74c3c;
+    --color-info: #3498db;
+
+    /* Background */
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+    --bg-card: rgba(22, 33, 62, 0.95);
+    --bg-overlay: rgba(0, 0, 0, 0.8);
+    --bg-hover: rgba(255, 255, 255, 0.05);
+
+    /* Text */
+    --text-primary: #ffffff;
+    --text-secondary: #bdc3c7;
+    --text-muted: #7f8c8d;
+    --text-on-primary: #1a1a2e;
+    --text-on-dark: #ffffff;
+
+    /* Borders */
+    --border-primary: #2c3e50;
+    --border-focus: #4ecdc4;
+    --border-error: #e74c3c;
+
+    /* Rarity Colors */
+    --rarity-trash: #95a5a6;
+    --rarity-common: #ecf0f1;
+    --rarity-rare: #3498db;
+    --rarity-epic: #9b59b6;
+    --rarity-legendary: #f39c12;
+
+    /* Spacing Scale */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+
+    /* Typography */
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Press Start 2P', cursive;
+
+    --text-display: 700 2.5rem/1.2 var(--font-display);
+    --text-h1: 600 2rem/1.3 var(--font-ui);
+    --text-h2: 600 1.5rem/1.4 var(--font-ui);
+    --text-h3: 600 1.25rem/1.4 var(--font-ui);
+    --text-body: 400 1rem/1.6 var(--font-ui);
+    --text-body-sm: 400 0.875rem/1.5 var(--font-ui);
+    --text-caption: 400 0.75rem/1.4 var(--font-ui);
+    --text-mono: 400 0.875rem/1.5 var(--font-mono);
+    --text-stat: 700 1.5rem/1 var(--font-mono);
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+    --shadow-glow: 0 0 20px rgba(78, 205, 196, 0.3);
+    --shadow-glow-danger: 0 0 20px rgba(231, 76, 60, 0.3);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 350ms ease;
+    --transition-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Z-Index */
+    --z-base: 1;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-modal: 300;
+    --z-toast: 400;
+    --z-tooltip: 500;
+
+    /* Layout */
+    --header-height: 64px;
+    --sidebar-width: 280px;
+    --sidebar-right-width: 320px;
+    --bottom-nav-height: 72px;
+}
+
+/* Light Theme */
+[data-theme="light"] {
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e9ecef;
+    --bg-card: #ffffff;
+    --bg-hover: rgba(0, 0, 0, 0.05);
+    --text-primary: #212529;
+    --text-secondary: #495057;
+    --text-muted: #6c757d;
+    --border-primary: #dee2e6;
+}
+
+/* High Contrast */
+@media (prefers-contrast: high) {
+    :root {
+        --color-primary: #006d66;
+        --border-primary: currentColor;
+        --shadow-md: 0 0 0 2px currentColor;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

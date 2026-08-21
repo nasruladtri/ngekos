@@ -1,0 +1,67 @@
+# Git
+.git
+.github
+.gitignore
+
+# Documentation
+docs/
+*.md
+!frontend/public/robots.txt
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Build artifacts
+dist/
+build/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Docker
+docker-compose.override.yml
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Frontend specific
+frontend/public/sw.js.map
+frontend/public/*.map
+
+# Backend specific
+backend/bin/
+backend/*.exe
+backend/vendor/
+
+# IDE
+*.iml
+*.ipr
+*.iws

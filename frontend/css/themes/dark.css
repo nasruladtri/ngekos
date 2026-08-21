@@ -1,0 +1,13 @@
+/* Dark Theme - Default (already in variables.css) */
+/* This file can be used for theme-specific overrides */
+
+[data-theme="dark"] {
+    /* Already defined in variables.css as defaults */
+}
+
+/* Optional: Darker variant */
+[data-theme="dark-darker"] {
+    --bg-primary: #0d0d1a;
+    --bg-secondary: #131324;
+    --bg-tertiary: #1a1a3a;
+}

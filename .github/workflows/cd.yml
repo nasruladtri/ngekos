@@ -1,0 +1,35 @@
+name: CD
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  deploy-staging:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Deploy to Staging
+        run: |
+          curl -X POST "${{ secrets.PORTAINER_STAGING_WEBHOOK }}"
+        env:
+          PORTAINER_STAGING_WEBHOOK: ${{ secrets.PORTAINER_STAGING_WEBHOOK }}
+
+  deploy-production:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Manual Approval
+        uses: trstringer/manual-approval@v1
+        with:
+          secret: ${{ github.token }}
+          approvers: nasruladtri
+      - name: Deploy to Production
+        run: |
+          curl -X POST "${{ secrets.PORTAINER_PROD_WEBHOOK }}"
+        env:
+          PORTAINER_PROD_WEBHOOK: ${{ secrets.PORTAINER_PROD_WEBHOOK }}

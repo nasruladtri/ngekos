@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="Ngekos.io - Simulasi Hidup Kosan">
+    <title>Ngekos.io</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components/buttons.css">
+    <link rel="stylesheet" href="/css/components/cards.css">
+    <link rel="stylesheet" href="/css/components/modals.css">
+    <link rel="stylesheet" href="/css/components/toasts.css">
+    <link rel="stylesheet" href="/css/components/tabs.css">
+    <link rel="stylesheet" href="/css/components/stat-bars.css">
+    <link rel="stylesheet" href="/css/components/bottom-nav.css">
+    <link rel="stylesheet" href="/css/screens/header.css">
+    <link rel="stylesheet" href="/css/screens/room-canvas.css">
+    <link rel="stylesheet" href="/css/screens/inventory-panel.css">
+    <link rel="stylesheet" href="/css/screens/shop-panel.css">
+    <link rel="stylesheet" href="/css/screens/leaderboard.css">
+    <link rel="stylesheet" href="/css/themes/dark.css">
+    <link rel="stylesheet" href="/css/themes/light.css">
+    <link rel="stylesheet" href="/css/themes/high-contrast.css">
+    <link rel="stylesheet" href="/css/utilities.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="header" role="banner">
+        <div class="header-left">
+            <h1 class="logo"><a href="/">Ngekos.io</a></h1>
+        </div>
+        <div class="header-center" id="stats-bar" role="status" aria-live="polite">
+            <div class="stat-card" data-stat="money">
+                <span class="stat-icon" aria-hidden="true">💰</span>
+                <div class="stat-info">
+                    <span class="stat-label">Uang</span>
+                    <span class="stat-value text-mono" id="stat-money">100.000</span>
+                </div>
+            </div>
+            <div class="stat-card" data-stat="sanity">
+                <span class="stat-icon" aria-hidden="true">🧠</span>
+                <div class="stat-info">
+                    <span class="stat-label">Kewarasan</span>
+                    <span class="stat-value text-mono" id="stat-sanity">100%</span>
+                </div>
+                <div class="resource-bar">
+                    <div class="resource-track" id="sanity-bar">
+                        <div class="resource-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card" data-stat="gpa">
+                <span class="stat-icon" aria-hidden="true">🎓</span>
+                <div class="stat-info">
+                    <span class="stat-label">IPK</span>
+                    <span class="stat-value text-mono" id="stat-gpa">4.00</span>
+                </div>
+            </div>
+            <div class="stat-card" data-stat="electricity">
+                <span class="stat-icon" aria-hidden="true">⚡</span>
+                <div class="stat-info">
+                    <span class="stat-label">Listrik</span>
+                    <span class="stat-value text-mono" id="stat-electricity">10.000</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="btn-icon btn-ghost" id="btn-settings" aria-label="Pengaturan">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+            <button class="btn-icon btn-ghost" id="btn-profile" aria-label="Profil">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <div class="app-layout">
+            <!-- Sidebar Left - Navigation & Inventory -->
+            <aside class="sidebar sidebar-left" id="sidebar-left" role="complementary" aria-label="Navigasi & Inventori">
+                <nav class="nav-tabs" role="tablist" aria-label="Bagian utama">
+                    <button role="tab" aria-selected="true" aria-controls="panel-room" id="tab-room" class="nav-tab active" data-tab="room">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        <span>Kamar</span>
+                    </button>
+                    <button role="tab" aria-selected="false" aria-controls="panel-inventory" id="tab-inventory" class="nav-tab" data-tab="inventory" tabindex="-1">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline></svg>
+                        <span>Inventori</span>
+                    </button>
+                    <button role="tab" aria-selected="false" aria-controls="panel-shop" id="tab-shop" class="nav-tab" data-tab="shop" tabindex="-1">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        <span>Toko</span>
+                    </button>
+                    <button role="tab" aria-selected="false" aria-controls="panel-social" id="tab-social" class="nav-tab" data-tab="social" tabindex="-1">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        <span>Sosial</span>
+                    </button>
+                </nav>
+
+                <div class="tab-panels">
+                    <div role="tabpanel" id="panel-room" aria-labelledby="tab-room" class="tab-panel active">
+                        <div class="room-actions">
+                            <button class="btn btn-primary" id="btn-work">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                                <span>Kerja</span>
+                            </button>
+                            <button class="btn btn-secondary" id="btn-gacha">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="5" r="1"></circle><circle cx="5" cy="19" r="1"></circle><circle cx="19" cy="19" r="1"></circle><circle cx="5" cy="5" r="1"></circle></svg>
+                                <span>Gacha (25K)</span>
+                            </button>
+                        </div>
+                        <div class="room-info">
+                            <h3>Kamarmu</h3>
+                            <p class="text-caption" id="room-size">Ukuran: 4×4</p>
+                        </div>
+                    </div>
+
+                    <div role="tabpanel" id="panel-inventory" aria-labelledby="tab-inventory" class="tab-panel" hidden>
+                        <div class="panel-header">
+                            <h3>Inventori</h3>
+                            <select id="inventory-sort" class="select-sm">
+                                <option value="name">Nama</option>
+                                <option value="rarity">Kelangkaan</option>
+                                <option value="value">Nilai</option>
+                            </select>
+                        </div>
+                        <div class="inventory-grid" id="inventory-grid" role="list" aria-label="Daftar item inventori">
+                            <!-- Items rendered by JS -->
+                        </div>
+                        <div class="empty-state" id="inventory-empty" hidden>
+                            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><box x="3" y="3" width="18" height="18" rx="2"></box></svg>
+                            <h4>Inventori Kosong</h4>
+                            <p>Beli barang di toko atau gacha untuk memulai!</p>
+                            <button class="btn btn-primary" data-action="open-shop">Buka Toko</button>
+                        </div>
+                    </div>
+
+                    <div role="tabpanel" id="panel-shop" aria-labelledby="tab-shop" class="tab-panel" hidden>
+                        <div class="shop-tabs" role="tablist" aria-label="Kategori toko">
+                            <button role="tab" aria-selected="true" class="shop-tab active" data-category="all">Semua</button>
+                            <button role="tab" class="shop-tab" data-category="electronics">Elektronik</button>
+                            <button role="tab" class="shop-tab" data-category="furniture">Furnitur</button>
+                            <button role="tab" class="shop-tab" data-category="decor">Dekorasi</button>
+                            <button role="tab" class="shop-tab" data-category="appliance">Peralatan</button>
+                        </div>
+                        <div class="shop-grid" id="shop-grid" role="list" aria-label="Daftar item toko">
+                            <!-- Items rendered by JS -->
+                        </div>
+                    </div>
+
+                    <div role="tabpanel" id="panel-social" aria-labelledby="tab-social" class="tab-panel" hidden>
+                        <div class="leaderboard-section">
+                            <h3>Peringkat Uang</h3>
+                            <ol class="leaderboard-list" id="leaderboard-money">
+                                <!-- Rendered by JS -->
+                            </ol>
+                        </div>
+                        <div class="leaderboard-section">
+                            <h3>Peringkat IPK</h3>
+                            <ol class="leaderboard-list" id="leaderboard-gpa">
+                                <!-- Rendered by JS -->
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <section class="canvas-area" id="canvas-area" aria-label="Area kamar">
+                <canvas id="game-canvas" tabindex="0" aria-label="Kanvas kamar - gunakan mouse atau sentuh untuk berinteraksi"></canvas>
+                <div class="canvas-overlay" id="canvas-overlay" aria-hidden="true">
+                    <div class="zoom-controls">
+                        <button class="btn-icon btn-ghost" id="btn-zoom-in" aria-label="Perbesar">+</button>
+                        <button class="btn-icon btn-ghost" id="btn-zoom-out" aria-label="Perkecil">−</button>
+                        <button class="btn-icon btn-ghost" id="btn-zoom-reset" aria-label="Atur ulang zoom">⌂</button>
+                    </div>
+                </div>
+                <!-- Mobile virtual joystick -->
+                <div class="virtual-joystick" id="virtual-joystick" hidden>
+                    <div class="joystick-base" id="joystick-base">
+                        <div class="joystick-stick" id="joystick-stick"></div>
+                    </div>
+                    <button class="joystick-action" id="joystick-action" aria-label="Aksi">A</button>
+                </div>
+            </section>
+
+            <!-- Sidebar Right - Shop Detail / Item Detail -->
+            <aside class="sidebar sidebar-right" id="sidebar-right" role="complementary" aria-label="Detail item">
+                <div class="item-detail" id="item-detail" hidden>
+                    <button class="btn-icon btn-ghost close-detail" aria-label="Tutup detail">✕</button>
+                    <div class="item-detail-content" id="item-detail-content">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Bottom Nav (Mobile) -->
+    <nav class="bottom-nav" id="bottom-nav" role="navigation" aria-label="Navigasi mobile">
+        <button class="bottom-nav-item active" data-tab="room" aria-label="Kamar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            <span>Kamar</span>
+        </button>
+        <button class="bottom-nav-item" data-tab="inventory" aria-label="Inventori">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline></svg>
+            <span>Inventori</span>
+        </button>
+        <button class="bottom-nav-item" data-tab="shop" aria-label="Toko">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span>Toko</span>
+        </button>
+        <button class="bottom-nav-item" data-tab="social" aria-label="Sosial">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            <span>Sosial</span>
+        </button>
+    </nav>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modal-gacha" role="dialog" aria-modal="true" aria-labelledby="gacha-title" hidden>
+        <div class="modal-container">
+            <header class="modal-header">
+                <h3 id="gacha-title">Hasil Gacha</h3>
+                <button class="btn-icon btn-ghost" aria-label="Tutup">✕</button>
+            </header>
+            <div class="modal-body">
+                <div class="gacha-reveal" id="gacha-reveal">
+                    <div class="gacha-item" id="gacha-item">
+                        <div class="gacha-sprite" id="gacha-sprite"></div>
+                        <div class="gacha-info">
+                            <h4 id="gacha-name">...</h4>
+                            <span class="rarity-badge" id="gacha-rarity">...</span>
+                            <p id="gacha-desc">...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <button class="btn btn-primary" id="btn-gacha-close">OK</button>
+            </footer>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-auth" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+        <div class="modal-container">
+            <header class="modal-header">
+                <h3 id="auth-title">Masuk / Daftar</h3>
+                <button class="btn-icon btn-ghost" aria-label="Tutup">✕</button>
+            </header>
+            <div class="modal-body">
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label for="auth-email">Email</label>
+                        <input type="email" id="auth-email" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-password">Password</label>
+                        <input type="password" id="auth-password" required minlength="8" autocomplete="current-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-username">Username (hanya daftar)</label>
+                        <input type="text" id="auth-username" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" autocomplete="username">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="btn-switch-auth">Daftar</button>
+                        <button type="submit" class="btn btn-primary" id="btn-submit-auth">Masuk</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Import Map for ES Modules -->
+    <script type="importmap">
+    {
+        "imports": {
+            "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm",
+            "/js/": "./js/"
+        }
+    }
+    </script>
+    <script type="module" src="./js/app.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(console.error);
+        }
+    </script>
+</body>
+</html>

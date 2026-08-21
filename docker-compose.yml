@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  # ─── Frontend (Nginx) ───
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ngekos-frontend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ─── Backend (Go) ───
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ngekos-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - SUPABASE_URL=http://supabase-kong:8000
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY}
+      - JWT_SECRET=${JWT_SECRET}
+      - REDIS_URL=redis://redis:6379
+      - PORT=3000
+      - GIN_MODE=debug
+      - CORS_ORIGIN=http://localhost:8080
+    restart: unless-stopped
+    depends_on:
+      - redis
+      - supabase-kong
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ─── Redis ───
+  redis:
+    image: redis:7-alpine
+    container_name: ngekos-redis
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # ─── Cloudflare Tunnel ───
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: ngekos-cloudflared
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    restart: unless-stopped
+    depends_on:
+      - frontend
+      - backend
+    # No ports exposed - outbound only
+
+# Include Supabase stack
+# Run with: docker compose -f docker-compose.yml -f docker-compose.supabase.yml up -d
+
+volumes:
+  redis_data:
+    driver: local

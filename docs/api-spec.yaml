@@ -1,0 +1,935 @@
+# Ngekos.io - API Specification (OpenAPI 3.0)
+
+openapi: 3.0.3
+info:
+  title: Ngekos.io API
+  version: 1.0.0
+  description: REST API for Ngekos.io game backend
+  contact:
+    name: Ngekos Team
+    email: dev@ngekos.io
+servers:
+  - url: https://api.ngekos.io/api/v1
+    description: Production server
+  - url: http://localhost:3000/api/v1
+    description: Development server
+
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Supabase access token (JWT)
+
+  schemas:
+    # ─── Common ───
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Unauthorized"
+        message:
+          type: string
+          example: "Invalid or expired token"
+        code:
+          type: string
+          example: "AUTH_001"
+        details:
+          type: object
+
+    Success:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          minimum: 1
+          default: 1
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+        total:
+          type: integer
+        totalPages:
+          type: integer
+
+    # ─── Auth ───
+    RegisterRequest:
+      type: object
+      required: [email, password, username]
+      properties:
+        email:
+          type: string
+          format: email
+          example: "player@example.com"
+        password:
+          type: string
+          format: password
+          minLength: 8
+          maxLength: 72
+          example: "securePass123"
+        username:
+          type: string
+          minLength: 3
+          maxLength: 20
+          pattern: '^[a-zA-Z0-9_]+$'
+          example: "budi_nolife"
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        session:
+          $ref: '#/components/schemas/Session'
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        username:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    Session:
+      type: object
+      properties:
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+        expires_in:
+          type: integer
+          example: 3600
+        token_type:
+          type: string
+          example: "bearer"
+
+    RefreshRequest:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token:
+          type: string
+
+    # ─── Player ───
+    PlayerState:
+      type: object
+      properties:
+        player:
+          $ref: '#/components/schemas/Player'
+        inventory:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryItem'
+        room:
+          $ref: '#/components/schemas/Room'
+
+    Player:
+      type: object
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        money:
+          type: integer
+          minimum: 0
+          example: 100000
+        sanity:
+          type: integer
+          minimum: 0
+          maximum: 100
+          example: 85
+        gpa:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 4
+          example: 3.75
+        electricity:
+          type: integer
+          minimum: 0
+          example: 5000
+        last_active_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+
+    PlayerUpdate:
+      type: object
+      properties:
+        money:
+          type: integer
+          minimum: 0
+        sanity:
+          type: integer
+          minimum: 0
+          maximum: 100
+        gpa:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 4
+        electricity:
+          type: integer
+          minimum: 0
+
+    WorkResponse:
+      type: object
+      properties:
+        moneyGained:
+          type: integer
+          example: 7500
+        sanityLost:
+          type: integer
+          example: 5
+        newMoney:
+          type: integer
+          example: 107500
+        newSanity:
+          type: integer
+          example: 80
+
+    # ─── Inventory ───
+    InventoryItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        item_id:
+          type: string
+          example: "id_pc_kentang"
+        quantity:
+          type: integer
+          minimum: 1
+        acquired_at:
+          type: string
+          format: date-time
+
+    # ─── Room ───
+    Room:
+      type: object
+      properties:
+        player_id:
+          type: string
+          format: uuid
+        grid_size:
+          type: integer
+          minimum: 4
+          maximum: 10
+          default: 4
+        grid_data:
+          type: object
+          properties:
+            placedItems:
+              type: array
+              items:
+                $ref: '#/components/schemas/PlacedItem'
+            version:
+              type: integer
+              default: 1
+        updated_at:
+          type: string
+          format: date-time
+
+    PlacedItem:
+      type: object
+      required: [id, x, y]
+      properties:
+        id:
+          type: string
+          example: "id_pc_kentang"
+        x:
+          type: integer
+          minimum: 0
+        y:
+          type: integer
+          minimum: 0
+        rotation:
+          type: integer
+          minimum: 0
+          maximum: 3
+          default: 0
+
+    PlaceItemRequest:
+      type: object
+      required: [item_id, x, y]
+      properties:
+        item_id:
+          type: string
+        x:
+          type: integer
+          minimum: 0
+        y:
+          type: integer
+          minimum: 0
+        rotation:
+          type: integer
+          minimum: 0
+          maximum: 3
+          default: 0
+
+    RoomUpdate:
+      type: object
+      properties:
+        grid_size:
+          type: integer
+          minimum: 4
+          maximum: 10
+        grid_data:
+          type: object
+          properties:
+            placedItems:
+              type: array
+              items:
+                $ref: '#/components/schemas/PlacedItem'
+            version:
+              type: integer
+
+    # ─── Gacha ───
+    GachaRollRequest:
+      type: object
+      properties: {}
+
+    GachaRollResponse:
+      type: object
+      properties:
+        item_id:
+          type: string
+          example: "id_kipas_angin"
+        rarity:
+          type: string
+          enum: [trash, common, rare, epic, legendary]
+        name:
+          type: string
+          example: "Kipas Angin"
+        description:
+          type: string
+        base_value:
+          type: integer
+        electricity_cost:
+          type: integer
+        new_money:
+          type: integer
+        new_inventory_count:
+          type: integer
+
+    GachaHistoryItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        item_id:
+          type: string
+        rarity:
+          type: string
+        cost:
+          type: integer
+        rolled_at:
+          type: string
+          format: date-time
+
+    # ─── Leaderboard ───
+    LeaderboardEntry:
+      type: object
+      properties:
+        rank:
+          type: integer
+        user_id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        value:
+          type: number
+          description: "Money amount or GPA"
+
+    LeaderboardResponse:
+      type: object
+      properties:
+        leaderboard:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeaderboardEntry'
+        my_rank:
+          type: integer
+          nullable: true
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+    # ─── Room Visit ───
+    VisitRequest:
+      type: object
+      required: [owner_id]
+      properties:
+        owner_id:
+          type: string
+          format: uuid
+
+    VisitResponse:
+      type: object
+      properties:
+        visit_id:
+          type: integer
+        room:
+          $ref: '#/components/schemas/Room'
+        owner:
+          $ref: '#/components/schemas/Player'
+
+    VisitAction:
+      type: object
+      required: [action, data]
+      properties:
+        action:
+          type: string
+          enum: [emote, chat, gift, leave]
+        data:
+          type: object
+
+    # ─── Realtime Broadcast (Internal) ───
+    RealtimeBroadcast:
+      type: object
+      required: [channel, event, payload]
+      properties:
+        channel:
+          type: string
+        event:
+          type: string
+        payload:
+          type: object
+
+paths:
+  /health:
+    get:
+      tags: [System]
+      summary: Health check
+      responses:
+        '200':
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [ok, degraded, down]
+                  timestamp:
+                    type: string
+                    format: date-time
+                  version:
+                    type: string
+                  checks:
+                    type: object
+                    properties:
+                      database:
+                        type: string
+                        enum: [ok, fail]
+                      redis:
+                        type: string
+                        enum: [ok, fail]
+                      supabase:
+                        type: string
+                        enum: [ok, fail]
+
+  /ready:
+    get:
+      tags: [System]
+      summary: Readiness check (for k8s)
+      responses:
+        '200':
+          description: Ready to serve traffic
+        '503':
+          description: Not ready
+
+  # ─── Auth ───
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register new player (proxies to Supabase)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Email or username already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login with email/password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Refresh access token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: Token refreshed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Invalid refresh token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Logout (revoke refresh token)
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+
+  # ─── Player ───
+  /me:
+    get:
+      tags: [Player]
+      summary: Get current player full state
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Player state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerState'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    patch:
+      tags: [Player]
+      summary: Update player stats (server-authoritative)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlayerUpdate'
+      responses:
+        '200':
+          description: Updated player
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
+        '400':
+          description: Invalid values
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /me/work:
+    post:
+      tags: [Player]
+      summary: Perform active work action
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Work completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkResponse'
+        '400':
+          description: Not enough sanity or on cooldown
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /me/gacha:
+    post:
+      tags: [Player]
+      summary: Roll gacha
+      security:
+        - BearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GachaRollRequest'
+      responses:
+        '200':
+          description: Gacha result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GachaRollResponse'
+        '400':
+          description: Not enough money
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /me/gacha/history:
+    get:
+      tags: [Player]
+      summary: Get gacha history
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/limit'
+      responses:
+        '200':
+          description: Gacha history
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  history:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/GachaHistoryItem'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+  /me/inventory:
+    get:
+      tags: [Player]
+      summary: Get player inventory
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Inventory items
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/InventoryItem'
+
+  # ─── Room ───
+  /room:
+    get:
+      tags: [Room]
+      summary: Get room state (own or visited)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: owner_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: "Optional: view another player's room"
+      responses:
+        '200':
+          description: Room state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+        '404':
+          description: Room not found
+
+    put:
+      tags: [Room]
+      summary: Full room replace (save layout)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomUpdate'
+      responses:
+        '200':
+          description: Room saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+        '400':
+          description: Invalid layout (collision, bounds)
+
+    patch:
+      tags: [Room]
+      summary: Partial room update
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomUpdate'
+      responses:
+        '200':
+          description: Room updated
+
+  /room/items:
+    post:
+      tags: [Room]
+      summary: Place item in room
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlaceItemRequest'
+      responses:
+        '201':
+          description: Item placed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlacedItem'
+        '400':
+          description: Invalid position or no item in inventory
+        '409':
+          description: Collision with existing item
+
+  /room/items/{itemId}:
+    delete:
+      tags: [Room]
+      summary: Remove item from room (returns to inventory)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Item removed
+        '404':
+          description: Item not found in room
+
+  /room/visit:
+    post:
+      tags: [Room]
+      summary: Start visiting another player's room
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VisitRequest'
+      responses:
+        '200':
+          description: Visit started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VisitResponse'
+        '404':
+          description: Owner not found
+        '409':
+          description: Already visiting
+
+  /room/visit/{visitId}:
+    delete:
+      tags: [Room]
+      summary: End room visit
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: visitId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Visit ended
+
+  # ─── Leaderboard ───
+  /leaderboard/money:
+    get:
+      tags: [Leaderboard]
+      summary: Top players by money
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/limit'
+      responses:
+        '200':
+          description: Money leaderboard
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaderboardResponse'
+
+  /leaderboard/gpa:
+    get:
+      tags: [Leaderboard]
+      summary: Top players by GPA
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/limit'
+      responses:
+        '200':
+          description: GPA leaderboard
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaderboardResponse'
+
+  # ─── Admin (Internal/Service) ───
+  /admin/leaderboard/refresh:
+    post:
+      tags: [Admin]
+      summary: Refresh materialized views
+      security:
+        - ServiceKeyAuth: []
+      responses:
+        '200':
+          description: Leaderboards refreshed
+
+  /admin/stats:
+    get:
+      tags: [Admin]
+      summary: System statistics
+      security:
+        - ServiceKeyAuth: []
+      responses:
+        '200':
+          description: System stats
+
+  # ─── Realtime Broadcast (Internal) ───
+  /realtime/broadcast:
+    post:
+      tags: [Realtime]
+      summary: Broadcast event to Supabase Realtime (internal)
+      security:
+        - ServiceKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RealtimeBroadcast'
+      responses:
+        '200':
+          description: Broadcast sent
+
+parameters:
+  page:
+    name: page
+    in: query
+    schema:
+      type: integer
+      minimum: 1
+      default: 1
+  limit:
+    name: limit
+    in: query
+    schema:
+      type: integer
+      minimum: 1
+      maximum: 100
+      default: 20

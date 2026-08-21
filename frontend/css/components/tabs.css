@@ -1,0 +1,88 @@
+/* Tab Components */
+.nav-tabs {
+    display: flex;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    border-bottom: 1px solid var(--border-primary);
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.nav-tab {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font: var(--text-body-sm);
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+    min-height: 44px;
+}
+.nav-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+.nav-tab.active {
+    color: var(--color-primary);
+    background: rgba(78, 205, 196, 0.1);
+    font-weight: 600;
+}
+.nav-tab svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+.tab-panels { flex: 1; overflow-y: auto; min-height: 0; }
+.tab-panel { padding: var(--space-md); animation: fadeIn var(--transition-fast); }
+.tab-panel[hidden] { display: none; }
+
+/* Shop Tabs */
+.shop-tabs {
+    display: flex;
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    border-bottom: 1px solid var(--border-primary);
+    margin-bottom: var(--space-md);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.shop-tab {
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    font: var(--text-body-sm);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+}
+.shop-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+.shop-tab.active { color: var(--color-primary); background: rgba(78, 205, 196, 0.1); font-weight: 600; }
+
+/* Panel Header */
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border-primary);
+}
+.panel-header h3 { font: var(--text-h3); }
+
+.select-sm {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--text-caption);
+    border-radius: var(--radius-sm);
+    min-width: 140px;
+}
+
+/* Inventory Grid */
+.inventory-grid, .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-md);
+    padding: var(--space-sm);
+}
+
+@media (max-width: 600px) {
+    .inventory-grid, .shop-grid {
+        grid-template-columns: 1fr;
+    }
+}

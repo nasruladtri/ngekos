@@ -1,0 +1,136 @@
+# Supabase Kong Gateway Configuration
+
+_format_version: "3.0"
+
+services:
+  # ─── Auth (GoTrue) ───
+  - name: auth
+    url: http://supabase-auth:9999
+    routes:
+      - name: auth-route
+        paths:
+          - /auth/v1
+        strip_path: false
+    plugins:
+      - name: cors
+        config:
+          origins:
+            - "*"
+          methods:
+            - GET
+            - POST
+            - PUT
+            - PATCH
+            - DELETE
+            - OPTIONS
+          headers:
+            - Accept
+            - Authorization
+            - Content-Type
+            - X-Client-Info
+          exposed_headers:
+            - X-Total-Count
+          credentials: true
+          max_age: 3600
+
+  # ─── REST API (PostgREST) ───
+  - name: rest
+    url: http://supabase-rest:3000
+    routes:
+      - name: rest-route
+        paths:
+          - /rest/v1
+        strip_path: false
+    plugins:
+      - name: cors
+        config:
+          origins:
+            - "*"
+          methods:
+            - GET
+            - POST
+            - PUT
+            - PATCH
+            - DELETE
+            - OPTIONS
+          headers:
+            - Accept
+            - Authorization
+            - Content-Type
+            - Prefer
+            - Range
+            - X-Client-Info
+          exposed_headers:
+            - Content-Range
+            - X-Total-Count
+          credentials: true
+          max_age: 3600
+
+  # ─── Realtime ───
+  - name: realtime
+    url: http://supabase-realtime:4000
+    routes:
+      - name: realtime-route
+        paths:
+          - /realtime/v1
+        strip_path: false
+    plugins:
+      - name: cors
+        config:
+          origins:
+            - "*"
+          methods:
+            - GET
+            - POST
+            - OPTIONS
+          headers:
+            - Accept
+            - Authorization
+            - Content-Type
+            - Sec-WebSocket-Protocol
+          credentials: true
+
+  # ─── Storage (Future) ───
+  # - name: storage
+  #   url: http://supabase-storage:5000
+  #   routes:
+  #     - name: storage-route
+  #       paths:
+  #         - /storage/v1
+  #       strip_path: false
+
+# Consumers for API keys (optional, for rate limiting per key)
+consumers:
+  - username: frontend
+    custom_id: frontend-app
+
+# Global plugins
+plugins:
+  - name: rate-limiting
+    config:
+      minute: 1000
+      hour: 10000
+      policy: local
+      fault_tolerant: true
+      hide_client_headers: false
+    route: rest-route
+
+  - name: rate-limiting
+    config:
+      minute: 100
+      hour: 1000
+      policy: local
+    route: auth-route
+
+  # Request size limit
+  - name: request-size-limiting
+    config:
+      allowed_payload_size: 128
+    route: rest-route
+
+# Upstreams for load balancing (if scaling)
+# upstreams:
+#   - name: auth-upstream
+#     targets:
+#       - target: supabase-auth-1:9999
+#       - target: supabase-auth-2:9999

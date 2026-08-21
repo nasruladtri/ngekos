@@ -1,0 +1,16 @@
+/* Inventory Panel Screen */
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-md);
+    padding: var(--space-sm);
+}
+
+@media (max-width: 600px) {
+    .inventory-grid { grid-template-columns: 1fr; }
+}
+
+/* Item Card already in components/cards.css */
+
+/* Empty State */
+#inventory-empty { animation: fadeIn var(--transition-base); }

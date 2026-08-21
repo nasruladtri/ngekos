@@ -1,0 +1,96 @@
+/* Modal Components */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal);
+    padding: var(--space-md);
+    animation: fadeIn var(--transition-fast) ease-out;
+}
+
+.modal-overlay[hidden] { display: none; }
+
+.modal-container {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-xl);
+    max-width: 480px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: scaleIn var(--transition-fast) var(--transition-spring);
+}
+
+.modal-container.large { max-width: 640px; }
+.modal-container.small { max-width: 360px; }
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--border-primary);
+}
+.modal-header h3 { font: var(--text-h3); }
+
+.modal-body {
+    padding: var(--space-lg);
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    border-top: 1px solid var(--border-primary);
+}
+
+.modal-overlay .btn-icon {
+    width: 36px;
+    height: 36px;
+}
+
+/* Gacha Modal Specific */
+.gacha-reveal { text-align: center; padding: var(--space-lg) 0; }
+.gacha-item { display: inline-block; }
+.gacha-sprite {
+    width: 128px;
+    height: 128px;
+    margin: 0 auto var(--space-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-glow);
+}
+.gacha-info h4 { font: var(--text-h2); margin-bottom: var(--space-xs); }
+.gacha-info .rarity-badge { display: inline-block; margin-bottom: var(--space-sm); }
+.gacha-info p { color: var(--text-secondary); font: var(--text-body-sm); }
+
+@keyframes modalEnter {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes modalExit {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.95); }
+}
+
+/* Auth Modal */
+.auth-form { display: flex; flex-direction: column; gap: var(--space-md); }
+.form-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+.form-group label { font: var(--text-body-sm); color: var(--text-secondary); }
+.form-actions { display: flex; gap: var(--space-sm); margin-top: var(--space-md); }
+.form-actions .btn { flex: 1; }
+
+/* Responsive */
+@media (max-width: 480px) {
+    .modal-container { max-width: 100%; margin: var(--space-md); }
+    .modal-overlay { padding: 0; align-items: flex-end; }
+    .modal-container { border-radius: var(--radius-xl) var(--radius-xl) 0 0; max-height: 85vh; }
+}
